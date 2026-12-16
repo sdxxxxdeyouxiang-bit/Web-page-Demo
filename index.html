@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NORD — 独立视觉设计与定制摄影工作室</title>
+  <meta name="description" content="专注于克制、高质感的品牌视觉设计与空间人像定制拍摄。为独立品牌与创作者提供从视觉策略到影像落地的全案服务。" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            surface: '#FFFFFF',
+            subtle: '#F2F0EB',
+            ink: '#18181B',
+            muted: '#52525B',
+            accent: {
+              DEFAULT: '#4A5D4E', // 低饱和度鼠尾草橄榄绿
+              hover: '#3B4B3E',
+              light: '#EEF2EE',
+            }
+          },
+          fontFamily: {
+            sans: [
+              'Inter',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang SC"',
+              '"Hiragino Sans GB"',
+              '"Microsoft YaHei"',
+              'sans-serif'
+            ],
+            serif: [
+              '"Noto Serif SC"',
+              'Georgia',
+              'Cambria',
+              '"Times New Roman"',
+              'serif'
+            ]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 细腻的全局排版与自定义滚动条 */
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 弹窗动画：克制、轻柔 */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-modal {
+      animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 表单聚焦高亮脉冲（用于套餐选择跳转时） */
+    @keyframes subtleHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(74, 93, 78, 0.25); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 93, 78, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 93, 78, 0); }
+    }
+
+    .highlight-ring {
+      animation: subtleHighlight 1.2s ease-out;
+    }
+  </style>
+</head>
+<body class="selection:bg-accent/15 selection:text-ink">
+
+  <!-- 1. 顶部导航栏 -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <!-- 品牌名称 -->
+      <a href="#" class="flex items-center gap-2.5 text-ink transition-opacity hover:opacity-80">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-300 bg-surface">
+          <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </span>
+        <span class="text-sm font-semibold tracking-wider uppercase">Atelier Nord</span>
+      </a>
+
+      <!-- 桌面端锚点导航 -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+        <a href="#services" class="transition-colors hover:text-ink">服务项目</a>
+        <a href="#portfolio" class="transition-colors hover:text-ink">精选作品</a>
+        <a href="#booking" class="transition-colors hover:text-ink">预约咨询</a>
+      </nav>
+
+      <!-- 右侧行动按钮 + 移动端菜单开关 -->
+      <div class="flex items-center gap-3">
+        <a href="#booking"
+           class="hidden rounded-full bg-accent px-5 py-2 text-xs font-medium tracking-wide text-white transition-colors hover:bg-accent-hover sm:inline-flex">
+          立即预约
+        </a>
+        <button id="mobile-menu-btn"
+                type="button"
+                aria-label="打开导航菜单"
+                aria-expanded="false"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-surface text-ink transition-colors hover:bg-subtle md:hidden">
+          <svg id="menu-icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端折叠菜单 -->
+    <div id="mobile-menu" class="hidden border-t border-zinc-200/80 bg-canvas px-5 py-4 md:hidden">
+      <nav class="flex flex-col gap-3 text-sm font-medium text-muted">
+        <a href="#services" class="mobile-nav-link py-1.5 transition-colors hover:text-ink">服务项目</a>
+        <a href="#portfolio" class="mobile-nav-link py-1.5 transition-colors hover:text-ink">精选作品</a>
+        <a href="#booking" class="mobile-nav-link py-1.5 transition-colors hover:text-ink">预约咨询</a>
+        <a href="#booking"
+           class="mobile-nav-link mt-1 inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-accent-hover">
+          立即预约
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 首屏 Hero 区 -->
+    <section class="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28 lg:pt-24">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <!-- 左侧文案与行动按钮 -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            <span>2026 Q1–Q2 档期开放预约 · 上海 / 远程</span>
+          </div>
+
+          <h1 class="mt-6 font-serif text-3xl font-medium leading-[1.22] tracking-tight text-ink sm:text-4xl lg:text-[44px]">
+            以克制的光影与秩序，
+            <br class="hidden sm:inline" />
+            构建长久耐看的品牌质感。
+          </h1>
+
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-[17px]">
+            Atelier Nord 是一家专注于品牌视觉系统与定制影像的工作室。我们拒绝浮夸的装饰，通过精准的构图、留白与材质叙事，帮助独立品牌与创作者建立清晰的辨识度。
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a href="#booking"
+               class="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+              预约档期咨询
+            </a>
+            <a href="#portfolio"
+               class="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-surface px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-zinc-400 hover:bg-subtle">
+              <span>查看精选作品</span>
+              <svg class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- 极简数据/信任背书 -->
+          <div class="mt-12 grid grid-cols-3 gap-6 border-t border-zinc-200/80 pt-7">
+            <div>
+              <p class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">60+</p>
+              <p class="mt-1 text-xs text-muted">独立品牌合作</p>
+            </div>
+            <div>
+              <p class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">1v1</p>
+              <p class="mt-1 text-xs text-muted">主理人全程对接</p>
+            </div>
+            <div>
+              <p class="text-xl font-semibold tracking-tight text-ink sm:text-2xl">100%</p>
+              <p class="mt-1 text-xs text-muted">定制化视觉交付</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧视觉展示区（建筑光影构图画框，纯矢量高质感，离线无损） -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl border border-zinc-200/90 bg-surface p-4 shadow-sm sm:p-5">
+            <div class="relative aspect-[4/4.3] overflow-hidden rounded-2xl bg-subtle">
+              <!-- 建筑感几何与光影插画 -->
+              <svg class="h-full w-full" viewBox="0 0 600 645" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="极简建筑光影视觉展示">
+                <rect width="600" height="645" fill="#EBE8E0" />
+                <!-- 柔和天光 -->
+                <rect x="0" y="0" width="600" height="410" fill="#F4F1EA" />
+                <!-- 远景体块 -->
+                <rect x="75" y="130" width="230" height="360" fill="#DFDBD0" />
+                <!-- 拱门光影 -->
+                <path d="M180 645V290C180 218.203 238.203 160 310 160C381.797 160 440 218.203 440 290V645H180Z" fill="#4A5D4E" />
+                <path d="M225 645V305C225 258.056 263.056 220 310 220C356.944 220 395 258.056 395 305V645H225Z" fill="#FAF9F6" />
+                <!-- 斜向日光投影 -->
+                <polygon points="225,430 395,330 395,645 225,645" fill="#E6E2D8" />
+                <!-- 极简器物剪影 -->
+                <ellipse cx="310" cy="495" rx="34" ry="8" fill="#18181B" fill-opacity="0.12" />
+                <path d="M286 490C286 465 292 435 310 435C328 435 334 465 334 490H286Z" fill="#27272A" />
+                <rect x="303" y="423" width="14" height="14" rx="2" fill="#27272A" />
+                <!-- 细节线条 -->
+                <line x1="60" y1="560" x2="540" y2="560" stroke="#18181B" stroke-opacity="0.12" stroke-width="1" />
+                <circle cx="485" cy="115" r="28" fill="#D5D0C3" />
+              </svg>
+
+              <!-- 悬浮角标 -->
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-zinc-200/80 bg-surface/90 px-4 py-3 backdrop-blur-sm">
+                <div>
+                  <p class="text-[11px] font-medium uppercase tracking-wider text-muted">Featured Direction</p>
+                  <p class="mt-0.5 text-sm font-medium text-ink">静物空间与品牌识别系统</p>
+                </div>
+                <span class="rounded-full bg-accent-light px-3 py-1 text-xs font-medium text-accent">
+                  2026 系列
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 服务套餐区 -->
+    <section id="services" class="border-t border-zinc-200/80 bg-subtle/45 py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Services</p>
+          <h2 class="mt-2.5 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+            清晰透明的服务方案
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            根据品牌所处的不同阶段选择对应档位。点击下方任意方案，将自动为您填入预约表单。
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- 套餐 1 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-surface p-7 transition-colors hover:border-zinc-300">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium uppercase tracking-wider text-muted">Tier 01</span>
+                <span class="rounded-full border border-zinc-200 px-2.5 py-0.5 text-[11px] text-muted">轻量启动</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">视觉策略咨询 / 肖像拍摄</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                适合个人创作者、主理人或早期项目，快速梳理视觉方向并产出核心肖像物料。
+              </p>
+
+              <div class="mt-6 flex items-baseline gap-1 border-b border-zinc-100 pb-6">
+                <span class="text-3xl font-semibold tracking-tight text-ink">¥ 3,800</span>
+                <span class="text-xs text-muted">/ 次</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-muted">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>90 分钟深度视觉诊断与调性规划</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>半日棚拍 / 自然光定制人像拍摄</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>12 张精修成片与色彩规范建议</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>5 个工作日内交付云端成片</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button"
+                    data-service="视觉策略咨询 / 肖像拍摄"
+                    class="select-service-btn mt-8 w-full rounded-xl border border-zinc-300 bg-surface py-3 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-subtle">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 2（推荐档位） -->
+          <article class="relative flex flex-col justify-between rounded-2xl border-2 border-accent bg-surface p-7 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium uppercase tracking-wider text-accent">Tier 02</span>
+                <span class="rounded-full bg-accent px-3 py-0.5 text-[11px] font-medium text-white">最受欢迎</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">品牌视觉识别全套</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                适合准备焕新或正式发布的新消费品牌、精品空间与独立工作室。
+              </p>
+
+              <div class="mt-6 flex items-baseline gap-1 border-b border-zinc-100 pb-6">
+                <span class="text-3xl font-semibold tracking-tight text-ink">¥ 12,800</span>
+                <span class="text-xs text-muted">/ 套</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-muted">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>品牌标识（Logo）与中英文字体规范</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>核心色彩系统与版式网格指南</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>3 项核心应用延展（名片/包装/社媒模板）</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>完整 VI 手册及全套矢量源文件交付</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button"
+                    data-service="品牌视觉识别全套"
+                    class="select-service-btn mt-8 w-full rounded-xl bg-accent py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 3 -->
+          <article class="flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-surface p-7 transition-colors hover:border-zinc-300">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium uppercase tracking-wider text-muted">Tier 03</span>
+                <span class="rounded-full border border-zinc-200 px-2.5 py-0.5 text-[11px] text-muted">全案定制</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">品牌 + 空间影像全案</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                从视觉识别构建到实地空间/产品大片拍摄，一站式解决品牌上线前的所有视觉资产。
+              </p>
+
+              <div class="mt-6 flex items-baseline gap-1 border-b border-zinc-100 pb-6">
+                <span class="text-3xl font-semibold tracking-tight text-ink">¥ 26,000</span>
+                <span class="text-xs text-muted">/ 期</span>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-muted">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>包含「品牌视觉识别全套」全部权益</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>1–2 日实地空间 / 静物产品商业拍摄</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>35 张印刷级精修影像 + 官网首屏排版建议</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>包含印刷打样监修与 3 个月顾问支持</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button"
+                    data-service="品牌 + 空间影像全案"
+                    class="select-service-btn mt-8 w-full rounded-xl border border-zinc-300 bg-surface py-3 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-subtle">
+              选择此方案
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 精选案例区 -->
+    <section id="portfolio" class="py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">Selected Works</p>
+            <h2 class="mt-2.5 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+              精选案例与影像记录
+            </h2>
+          </div>
+
+          <!-- 分类筛选标签 -->
+          <div id="portfolio-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="案例分类筛选">
+            <button type="button" data-filter="all"
+                    class="filter-btn rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-white transition-colors">
+              全部
+            </button>
+            <button type="button" data-filter="brand"
+                    class="filter-btn rounded-full border border-zinc-200 bg-surface px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-zinc-300 hover:text-ink">
+              品牌视觉
+            </button>
+            <button type="button" data-filter="photo"
+                    class="filter-btn rounded-full border border-zinc-200 bg-surface px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-zinc-300 hover:text-ink">
+              定制拍摄
+            </button>
+          </div>
+        </div>
+
+        <!-- 案例卡片网格（由 JS 渲染，支持筛选与点击弹窗） -->
+        <div id="portfolio-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. 预约咨询区 -->
+    <section id="booking" class="border-t border-zinc-200/80 bg-subtle/45 py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <!-- 左侧引导信息 -->
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">Booking &amp; Inquiry</p>
+            <h2 class="mt-2.5 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+              预约您的项目档期
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              为保证每项作品的专注度，我们每月仅承接 4 个深度合作项目。请填写右侧基础信息，我们会在 24 小时内通过微信或电话与您沟通细节。
+            </p>
+
+            <div class="mt-8 space-y-5 border-t border-zinc-200/80 pt-7 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-surface text-accent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-medium text-ink">工作室接待时间</p>
+                  <p class="mt-0.5 text-muted">周一至周六 10:00 – 19:00（需提前预约）</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-surface text-accent">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-medium text-ink">所在城市与服务范围</p>
+                  <p class="mt-0.5 text-muted">上海市静安区 · 支持全国远程设计及异地差旅拍摄</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧预约表单卡片 -->
+          <div class="lg:col-span-7">
+            <div id="booking-card" class="rounded-2xl border border-zinc-200/90 bg-surface p-6 shadow-sm sm:p-9">
+              <!-- 表单视图 -->
+              <form id="booking-form" class="space-y-5" novalidate>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="client-name" class="block text-xs font-medium text-ink">
+                      您的称呼 <span class="text-accent">*</span>
+                    </label>
+                    <input id="client-name" name="name" type="text" required placeholder="例如：林先生 / 陈小姐"
+                           class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-canvas/50 px-4 py-2.5 text-sm text-ink placeholder:text-zinc-400 focus:border-accent focus:bg-surface focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label for="client-contact" class="block text-xs font-medium text-ink">
+                      联系方式（微信 / 电话） <span class="text-accent">*</span>
+                    </label>
+                    <input id="client-contact" name="contact" type="text" required placeholder="微信号或手机号码"
+                           class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-canvas/50 px-4 py-2.5 text-sm text-ink placeholder:text-zinc-400 focus:border-accent focus:bg-surface focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="booking-date" class="block text-xs font-medium text-ink">
+                      期望沟通 / 拍摄日期 <span class="text-accent">*</span>
+                    </label>
+                    <input id="booking-date" name="date" type="date" required
+                           class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-canvas/50 px-4 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label for="service-type" class="block text-xs font-medium text-ink">
+                      意向服务类型 <span class="text-accent">*</span>
+                    </label>
+                    <select id="service-type" name="service" required
+                            class="mt-1.5 w-full rounded-xl border border-zinc-200 bg-canvas/50 px-4 py-2.5 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none">
+                      <option value="">请选择服务方案</option>
+                      <option value="视觉策略咨询 / 肖像拍摄">视觉策略咨询 / 肖像拍摄（¥ 3,800）</option>
+                      <option value="品牌视觉识别全套">品牌视觉识别全套（¥ 12,800）</option>
+                      <option value="品牌 + 空间影像全案">品牌 + 空间影像全案（¥ 26,000）</option>
+                      <option value="其他定制需求">其他定制需求（请在备注说明）</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-notes" class="block text-xs font-medium text-ink">
+                    项目简述或特殊需求（选填）
+                  </label>
+                  <textarea id="client-notes" name="notes" rows="3"
+                            placeholder="可以简单介绍您的品牌行业、期望风格或交付时间要求..."
+                            class="mt-1.5 w-full resize-none rounded-xl border border-zinc-200 bg-canvas/50 px-4 py-2.5 text-sm text-ink placeholder:text-zinc-400 focus:border-accent focus:bg-surface focus:outline-none"></textarea>
+                </div>
+
+                <!-- 错误提示 -->
+                <p id="form-error" class="hidden text-xs font-medium text-red-600"></p>
+
+                <button type="submit"
+                        class="w-full rounded-xl bg-accent py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+                  提交预约申请
+                </button>
+              </form>
+
+              <!-- 提交成功确认视图 -->
+              <div id="booking-success" class="hidden py-6 text-center">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-light text-accent">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-serif text-xl font-medium text-ink">预约申请已收到</h3>
+                <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+                  感谢您的信任。主理人将在 24 小时内通过您预留的联系方式与您确认具体档期。
+                </p>
+
+                <div id="booking-summary" class="mx-auto mt-6 max-w-md rounded-xl border border-zinc-200/80 bg-canvas p-4 text-left text-xs leading-6 text-muted"></div>
+
+                <button id="reset-booking-btn" type="button"
+                        class="mt-6 inline-flex items-center justify-center rounded-full border border-zinc-300 bg-surface px-6 py-2 text-xs font-medium text-ink transition-colors hover:bg-subtle">
+                  修改信息或再次预约
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 页脚 -->
+  <footer class="border-t border-zinc-200/80 bg-canvas py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs text-muted sm:flex-row sm:items-center sm:px-8">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold tracking-wider text-ink uppercase">Atelier Nord</span>
+        <span>·</span>
+        <span>© 2026 版权所有</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span>商务合作：hello@ateliernord.studio</span>
+        <span>微信预约：AtelierNord_SH</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 案例详情弹窗（Modal） -->
+  <div id="project-modal"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-[2px]"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title">
+    <div class="animate-modal relative w-full max-w-2xl overflow-hidden rounded-2xl border border-zinc-200 bg-surface shadow-xl">
+      <button id="modal-close-btn"
+              type="button"
+              aria-label="关闭详情弹窗"
+              class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-surface/90 text-ink transition-colors hover:bg-subtle">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- 弹窗视觉大图 -->
+      <div id="modal-cover" class="aspect-[16/9] w-full bg-subtle"></div>
+
+      <!-- 弹窗详情文字 -->
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 text-xs text-muted">
+          <span id="modal-category" class="rounded-full bg-accent-light px-2.5 py-0.5 font-medium text-accent"></span>
+          <span>·</span>
+          <span id="modal-year"></span>
+          <span>·</span>
+          <span id="modal-client"></span>
+        </div>
+
+        <h3 id="modal-title" class="mt-3 font-serif text-xl font-medium text-ink sm:text-2xl"></h3>
+        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-muted"></p>
+
+        <div class="mt-6 flex flex-col gap-3 border-t border-zinc-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="text-xs text-muted">
+            交付内容：<span id="modal-deliverables" class="font-medium text-ink"></span>
+          </div>
+          <button id="modal-book-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center rounded-full bg-accent px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover">
+            预约同类项目
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 原生 JavaScript 交互逻辑 -->
+  <script>
+    (function () {
+      // 1. 精选案例数据（内置高质感极简矢量封面，保证离线与本地预览完美呈现）
+      const projects = [
+        {
+          id: 1,
+          title: 'KŌHĪ 静谧手冲咖啡空间',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2026',
+          client: 'KŌHĪ Roastery',
+          summary: '以极简日式留白与原木色系，重构精品咖啡馆的识别系统与豆袋包装。',
+          detail: '为 KŌHĪ 打造从核心字标、外带杯套、手冲风味卡到门店导视的完整视觉系统。采用未漂白棉纸与低饱和度墨绿专色印刷，传递克制而温和的日常咖啡体验。',
+          deliverables: 'Logo / VI 手册 / 包装系统',
+          recommendedService: '品牌视觉识别全套',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#EAE6DC"/>
+              <rect x="170" y="65" width="260" height="250" rx="12" fill="#FAF9F6"/>
+              <circle cx="300" cy="170" r="48" fill="#4A5D4E"/>
+              <circle cx="300" cy="170" r="22" fill="#FAF9F6"/>
+              <rect x="240" y="246" width="120" height="6" rx="3" fill="#18181B" fill-opacity="0.75"/>
+              <rect x="265" y="264" width="70" height="4" rx="2" fill="#18181B" fill-opacity="0.25"/>
+            </svg>`
+        },
+        {
+          id: 2,
+          title: '山居器物 · 秋季自然光静物集',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2026',
+          client: '素器陶瓷工作室',
+          summary: '利用午后斜射自然光，记录粗陶茶器与亚麻织物的肌理细节。',
+          detail: '历时两日的自然光棚内拍摄，摒弃人工硬光，以灰泥背景板搭配干枝植物，精准还原手工陶器釉面的哑光质感与微妙色温变化。',
+          deliverables: '32 张精修静物大片 / 电商详情视觉',
+          recommendedService: '品牌 + 空间影像全案',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#DFDCD2"/>
+              <polygon points="0,0 380,0 240,380 0,380" fill="#ECEAE2"/>
+              <ellipse cx="300" cy="285" rx="95" ry="16" fill="#18181B" fill-opacity="0.08"/>
+              <path d="M245 278C245 225 260 155 300 155C340 155 355 225 355 278H245Z" fill="#2D332E"/>
+              <rect x="285" y="132" width="30" height="26" rx="3" fill="#2D332E"/>
+              <circle cx="430" cy="105" r="36" fill="#C9C4B5"/>
+            </svg>`
+        },
+        {
+          id: 3,
+          title: 'SORA ARCHITECTS 建筑事务所',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          client: 'SORA 建筑设计',
+          summary: '基于黄金比例网格的理性排版系统，呈现建筑师的严谨与克制。',
+          detail: '围绕“结构与光”的建筑哲学，为其建立严格的网格规范、作品集画册版式及官网视觉框架，使大量建筑图纸与实景摄影能够和谐共存。',
+          deliverables: '品牌识别 / 画册排版 / 网页视觉规范',
+          recommendedService: '品牌视觉识别全套',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#F2F0EB"/>
+              <rect x="95" y="70" width="190" height="240" fill="#18181B"/>
+              <rect x="315" y="70" width="190" height="110" fill="#D8D4C9"/>
+              <rect x="315" y="200" width="190" height="110" fill="#4A5D4E"/>
+              <line x1="130" y1="115" x2="250" y2="115" stroke="#FAF9F6" stroke-width="2"/>
+              <line x1="130" y1="135" x2="210" y2="135" stroke="#FAF9F6" stroke-opacity="0.45" stroke-width="2"/>
+            </svg>`
+        },
+        {
+          id: 4,
+          title: '林间民宿 · 空间与主理人纪实',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          client: '莫干山·栖谷民宿',
+          summary: '融合建筑空间摄影与主理人日常肖像，讲述有温度的在地生活。',
+          detail: '在清晨与黄昏两个黄金时段完成室内外空间取景，并穿插主理人泡茶、阅读的抓拍肖像，帮助民宿在 OTA 平台与小红书获得极高的视觉辨识度。',
+          deliverables: '空间摄影 40 张 / 肖像 12 张',
+          recommendedService: '视觉策略咨询 / 肖像拍摄',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#E3E6E1"/>
+              <rect x="110" y="55" width="380" height="270" rx="8" fill="#FAF9F6"/>
+              <path d="M160 325V175C160 128.056 198.056 90 245 90C291.944 90 330 128.056 330 175V325H160Z" fill="#4A5D4E"/>
+              <circle cx="405" cy="145" r="24" fill="#D5D0C3"/>
+              <rect x="365" y="210" width="80" height="115" fill="#EAE6DC"/>
+            </svg>`
+        },
+        {
+          id: 5,
+          title: 'VERDURE 植物香氛实验室',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          client: 'Verdure Lab',
+          summary: '药剂瓶标签美学与理性衬线字体的结合，打造自然科研感香氛品牌。',
+          detail: '梳理全系列 8 款香型的编号体系与包装结构，采用环保再生纸盒与极简成分表排版，突出“纯粹植物萃取”的品牌主张。',
+          deliverables: '包装设计 / 标签系统 / 视觉手册',
+          recommendedService: '品牌视觉识别全套',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#E9ECE8"/>
+              <rect x="225" y="100" width="150" height="210" rx="14" fill="#4A5D4E"/>
+              <rect x="275" y="65" width="50" height="35" rx="4" fill="#27272A"/>
+              <rect x="245" y="145" width="110" height="110" rx="4" fill="#FAF9F6"/>
+              <line x1="265" y1="180" x2="335" y2="180" stroke="#18181B" stroke-width="2"/>
+              <line x1="265" y1="198" x2="315" y2="198" stroke="#71717A" stroke-width="1.5"/>
+            </svg>`
+        },
+        {
+          id: 6,
+          title: '独立设计师工作室 · 肖像企划',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          client: '多位独立创作者',
+          summary: '低饱和度黑白与暖灰影调，捕捉创作者工作状态中的专注神情。',
+          detail: '走进受访者真实的工作室环境，以中画幅质感呈现手稿、工作台与人物之间的联系，适用于个人官网“关于我”页面及媒体专访配图。',
+          deliverables: '15 张精修个人肖像 / 工作场景纪实',
+          recommendedService: '视觉策略咨询 / 肖像拍摄',
+          coverSvg: `
+            <svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="600" height="380" fill="#E4E4E7"/>
+              <circle cx="300" cy="145" r="52" fill="#27272A"/>
+              <path d="M185 380C185 288.873 236.487 230 300 230C363.513 230 415 288.873 415 380H185Z" fill="#3F3F46"/>
+              <rect x="85" y="55" width="430" height="270" stroke="#FAF9F6" stroke-opacity="0.45" stroke-width="1.5"/>
+            </svg>`
+        }
+      ];
+
+      // 2. DOM 元素引用
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const portfolioGrid = document.getElementById('portfolio-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      const modal = document.getElementById('project-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCover = document.getElementById('modal-cover');
+      const modalCategory = document.getElementById('modal-category');
+      const modalYear = document.getElementById('modal-year');
+      const modalClient = document.getElementById('modal-client');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalDeliverables = document.getElementById('modal-deliverables');
+      const modalBookBtn = document.getElementById('modal-book-btn');
+
+      const serviceSelectBtns = document.querySelectorAll('.select-service-btn');
+      const bookingSection = document.getElementById('booking');
+      const bookingCard = document.getElementById('booking-card');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSuccess = document.getElementById('booking-success');
+      const bookingSummary = document.getElementById('booking-summary');
+      const resetBookingBtn = document.getElementById('reset-booking-btn');
+      const formError = document.getElementById('form-error');
+      const serviceSelect = document.getElementById('service-type');
+      const bookingDateInput = document.getElementById('booking-date');
+
+      let activeModalProject = null;
+
+      // 设置日期选择器最小值为今天
+      const todayStr = new Date().toISOString().split('T')[0];
+      bookingDateInput.setAttribute('min', todayStr);
+
+      // 3. 移动端导航切换
+      function toggleMobileMenu(forceClose) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : !isCurrentlyOpen;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        menuIconOpen.classList.toggle('hidden', shouldOpen);
+        menuIconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 4. 精选案例渲染与分类筛选
+      function renderProjects(filter) {
+        const list = filter === 'all'
+          ? projects
+          : projects.filter((item) => item.category === filter);
+
+        portfolioGrid.innerHTML = list.map((item) => `
+          <article class="group cursor-pointer overflow-hidden rounded-2xl border border-zinc-200/90 bg-surface transition-all hover:border-zinc-300 hover:shadow-sm"
+                   data-project-id="${item.id}"
+                   tabindex="0"
+                   role="button"
+                   aria-label="查看案例详情：${item.title}">
+            <div class="aspect-[16/10] overflow-hidden bg-subtle">
+              <div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
+                ${item.coverSvg}
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-muted">
+                <span class="font-medium text-accent">${item.categoryLabel}</span>
+                <span>${item.year}</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-ink transition-colors group-hover:text-accent">
+                ${item.title}
+              </h3>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                ${item.summary}
+              </p>
+              <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-ink">
+                <span>查看详情</span>
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-ink', isActive);
+            b.classList.toggle('text-white', isActive);
+            b.classList.toggle('border', !isActive);
+            b.classList.toggle('border-zinc-200', !isActive);
+            b.classList.toggle('bg-surface', !isActive);
+            b.classList.toggle('text-muted', !isActive);
+          });
+
+          renderProjects(selected);
+        });
+      });
+
+      // 初始渲染全部案例
+      renderProjects('all');
+
+      // 5. 案例详情弹窗逻辑
+      function openProjectModal(projectId) {
+        const project = projects.find((p) => p.id === Number(projectId));
+        if (!project) return;
+
+        activeModalProject = project;
+        modalCover.innerHTML = project.coverSvg;
+        modalCategory.textContent = project.categoryLabel;
+        modalYear.textContent = project.year;
+        modalClient.textContent = project.client;
+        modalTitle.textContent = project.title;
+        modalDesc.textContent = project.detail;
+        modalDeliverables.textContent = project.deliverables;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeProjectModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      portfolioGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-project-id]');
+        if (card) {
+          openProjectModal(card.getAttribute('data-project-id'));
+        }
+      });
+
+      portfolioGrid.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('[data-project-id]');
+          if (card) {
+            e.preventDefault();
+            openProjectModal(card.getAttribute('data-project-id'));
+          }
+        }
+      });
+
+      modalCloseBtn.addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      // 6. 选择服务套餐 -> 自动填入预约表单并平滑滚动
+      function selectServiceAndScroll(serviceName) {
+        // 如果当前处于提交成功页面，先切回表单以便修改
+        if (!bookingSuccess.classList.contains('hidden')) {
+          bookingSuccess.classList.add('hidden');
+          bookingForm.classList.remove('hidden');
+        }
+
+        serviceSelect.value = serviceName;
+        bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        bookingCard.classList.remove('highlight-ring');
+        void bookingCard.offsetWidth; // 触发重绘以重新播放脉冲动画
+        bookingCard.classList.add('highlight-ring');
+
+        setTimeout(() => {
+          document.getElementById('client-name').focus({ preventScroll: true });
+        }, 450);
+      }
+
+      serviceSelectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceName = btn.getAttribute('data-service');
+          selectServiceAndScroll(serviceName);
+        });
+      });
+
+      modalBookBtn.addEventListener('click', () => {
+        const targetService = activeModalProject ? activeModalProject.recommendedService : '';
+        closeProjectModal();
+        if (targetService) {
+          selectServiceAndScroll(targetService);
+        } else {
+          bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // 7. 预约表单校验与友好的提交确认状态
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+
+        const name = document.getElementById('client-name').value.trim();
+        const contact = document.getElementById('client-contact').value.trim();
+        const date = bookingDateInput.value;
+        const service = serviceSelect.value;
+        const notes = document.getElementById('client-notes').value.trim();
+
+        if (!name || !contact || !date || !service) {
+          formError.textContent = '请完整填写称呼、联系方式、期望日期以及意向服务类型。';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        bookingSummary.innerHTML = `
+          <div class="flex justify-between gap-4 border-b border-zinc-200/70 pb-1.5">
+            <span>预约人</span>
+            <span class="font-medium text-ink">${escapeHtml(name)}</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-zinc-200/70 py-1.5">
+            <span>联系方式</span>
+            <span class="font-medium text-ink">${escapeHtml(contact)}</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-zinc-200/70 py-1.5">
+            <span>期望日期</span>
+            <span class="font-medium text-ink">${escapeHtml(date)}</span>
+          </div>
+          <div class="flex justify-between gap-4 pt-1.5">
+            <span>意向服务</span>
+            <span class="font-medium text-accent">${escapeHtml(service)}</span>
+          </div>
+          ${notes ? `<div class="mt-2 border-t border-zinc-200/70 pt-2 text-zinc-500">备注：${escapeHtml(notes)}</div>` : ''}
+        `;
+
+        bookingForm.classList.add('hidden');
+        bookingSuccess.classList.remove('hidden');
+      });
+
+      resetBookingBtn.addEventListener('click', () => {
+        bookingSuccess.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      // XSS 安全转义辅助函数
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    })();
+  </script>
+</body>
+</html>
