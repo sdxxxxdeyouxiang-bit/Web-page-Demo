@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONO &amp; LIGHT — 冷调静谧风 · 设计咨询与产品摄影工作室</title>
+  <meta name="description" content="冷调灰蓝极简美学，专注数字产品视觉设计、工业静物摄影与设计系统咨询。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mist: '#F4F6F8',
+            surface: '#FFFFFF',
+            ice: '#E9EEF2',
+            slateink: '#0F172A',
+            slatemuted: '#475569',
+            accent: {
+              DEFAULT: '#3E5C76', // 低饱和度静谧靛蓝灰
+              hover: '#2F485E',
+              tint: '#EBF0F4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F6F8;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal {
+      animation: modalFade 0.2s ease-out forwards;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(62, 92, 118, 0.28); }
+      100% { box-shadow: 0 0 0 10px rgba(62, 92, 118, 0); }
+    }
+    .ring-focus {
+      animation: pulseRing 0.9s ease-out;
+    }
+  </style>
+</head>
+<body class="selection:bg-accent/15 selection:text-slateink">
+
+  <!-- 1. 顶部导航栏（冷调通透玻璃质感） -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-mist/80 backdrop-blur-lg">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <a href="#" class="flex items-center gap-2.5 text-slateink">
+        <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-accent text-white">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+          </svg>
+        </span>
+        <span class="text-sm font-semibold tracking-tight">Mono &amp; Light</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slatemuted md:flex">
+        <a href="#services" class="transition-colors hover:text-slateink">服务项目</a>
+        <a href="#portfolio" class="transition-colors hover:text-slateink">精选作品</a>
+        <a href="#booking" class="transition-colors hover:text-slateink">预约咨询</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking"
+           class="hidden rounded-xl bg-accent px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex">
+          立即预约
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="展开导航" aria-expanded="false"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-surface text-slateink md:hidden">
+          <svg id="icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-200/80 bg-surface px-5 py-4 md:hidden">
+      <nav class="flex flex-col gap-3 text-sm font-medium text-slatemuted">
+        <a href="#services" class="mobile-link py-1.5 hover:text-slateink">服务项目</a>
+        <a href="#portfolio" class="mobile-link py-1.5 hover:text-slateink">精选作品</a>
+        <a href="#booking" class="mobile-link py-1.5 hover:text-slateink">预约咨询</a>
+        <a href="#booking" class="mobile-link mt-1 rounded-xl bg-accent py-2.5 text-center text-xs text-white">立即预约</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 首屏 Hero 区（柔和冷调留白 + 精密工业光影展示） -->
+    <section class="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:pb-28">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <span class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-surface px-3.5 py-1.5 text-xs font-medium text-accent">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            设计系统咨询 · 工业静物影像
+          </span>
+
+          <h1 class="mt-6 text-3xl font-semibold leading-[1.2] tracking-tight text-slateink sm:text-4xl lg:text-[44px]">
+            用精确的光线与结构，
+            <br />
+            塑造静谧的数字与物理体验。
+          </h1>
+
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-slatemuted">
+            Mono &amp; Light 是一家关注设计系统、硬件产品摄影与品牌体验的工作室。我们以冷静、克制的北欧工业美学，帮助科技与消费品牌建立可信赖的视觉表达。
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a href="#booking"
+               class="inline-flex items-center justify-center rounded-xl bg-accent px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+              预约项目咨询
+            </a>
+            <a href="#portfolio"
+               class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface px-7 py-3.5 text-sm font-medium text-slateink transition-colors hover:border-slate-300 hover:bg-ice/60">
+              <span>查看精选作品</span>
+              <svg class="h-4 w-4 text-slatemuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-12 grid grid-cols-3 gap-6 rounded-2xl border border-slate-200/80 bg-surface/70 p-5">
+            <div>
+              <p class="text-xl font-semibold text-slateink">35+</p>
+              <p class="mt-0.5 text-xs text-slatemuted">软硬件产品案例</p>
+            </div>
+            <div>
+              <p class="text-xl font-semibold text-slateink">98%</p>
+              <p class="mt-0.5 text-xs text-slatemuted">按期交付率</p>
+            </div>
+            <div>
+              <p class="text-xl font-semibold text-slateink">7×24</p>
+              <p class="mt-0.5 text-xs text-slatemuted">云端审片协作</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧冷调极简装置视觉 -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border border-slate-200/90 bg-surface p-4 shadow-sm sm:p-5">
+            <div class="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-ice">
+              <svg class="h-full w-full" viewBox="0 0 600 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冷调极简产品与光影视觉">
+                <rect width="600" height="630" fill="#E9EEF2" />
+                <circle cx="300" cy="295" r="185" fill="#DCE4EC" />
+                <!-- 极简玻璃体块 -->
+                <rect x="165" y="150" width="270" height="310" rx="36" fill="#FFFFFF" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="1.5" />
+                <circle cx="300" cy="285" r="74" fill="#3E5C76" />
+                <circle cx="300" cy="285" r="38" fill="#E9EEF2" />
+                <circle cx="300" cy="285" r="14" fill="#0F172A" />
+                <rect x="225" y="395" width="150" height="10" rx="5" fill="#0F172A" fill-opacity="0.12" />
+                <rect x="255" y="418" width="90" height="6" rx="3" fill="#3E5C76" fill-opacity="0.4" />
+              </svg>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-slate-200/80 bg-surface/90 px-4 py-3 backdrop-blur-md">
+                <div>
+                  <p class="text-[11px] font-medium text-slatemuted">Studio Focus</p>
+                  <p class="text-sm font-semibold text-slateink">精密工业静物与设计系统</p>
+                </div>
+                <span class="rounded-lg bg-accent-tint px-2.5 py-1 text-xs font-medium text-accent">2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 服务套餐区 -->
+    <section id="services" class="border-t border-slate-200/80 bg-surface py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Services</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slateink sm:text-3xl">模块化服务方案</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slatemuted sm:text-base">
+            透明的定价与交付清单。选择任一方案即可一键带入预约表单。
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- 套餐 1 -->
+          <article class="flex flex-col justify-between rounded-3xl border border-slate-200 bg-mist/45 p-7 transition-colors hover:border-slate-300">
+            <div>
+              <span class="rounded-lg bg-surface px-2.5 py-1 text-xs font-medium text-slatemuted border border-slate-200">基础咨询</span>
+              <h3 class="mt-4 text-lg font-semibold text-slateink">产品视觉诊断 / 轻拍摄</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slatemuted">
+                适合即将发布新品的独立硬件团队或 SaaS 产品，快速统一视觉语言。
+              </p>
+              <div class="mt-6 border-b border-slate-200/80 pb-6">
+                <span class="text-3xl font-semibold text-slateink">¥ 4,800</span>
+                <span class="text-xs text-slatemuted"> / 次</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slatemuted">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>现有官网 / 物料视觉体验审计</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>10 张极简静物产品棚拍精修</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>冷调色彩与字体层级建议报告</li>
+              </ul>
+            </div>
+            <button type="button" data-service="产品视觉诊断 / 轻拍摄"
+                    class="select-service-btn mt-8 w-full rounded-xl border border-slate-300 bg-surface py-3 text-sm font-medium text-slateink transition-colors hover:border-slateink">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 2（推荐） -->
+          <article class="flex flex-col justify-between rounded-3xl border-2 border-accent bg-surface p-7 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-accent-tint px-2.5 py-1 text-xs font-medium text-accent">核心推荐</span>
+                <span class="text-xs font-medium text-accent">最常选择</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-slateink">数字品牌与设计系统</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slatemuted">
+                为科技消费品与设计工作室构建从 Logo 到 Web 界面的统一设计规范。
+              </p>
+              <div class="mt-6 border-b border-slate-200/80 pb-6">
+                <span class="text-3xl font-semibold text-slateink">¥ 15,800</span>
+                <span class="text-xs text-slatemuted"> / 套</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slatemuted">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>品牌标识与 Figma 组件库基础搭建</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>官网首屏与核心页面视觉设计</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>产品包装 / 说明书排版规范</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>全套 Figma &amp; 矢量源文件交付</li>
+              </ul>
+            </div>
+            <button type="button" data-service="数字品牌与设计系统"
+                    class="select-service-btn mt-8 w-full rounded-xl bg-accent py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 3 -->
+          <article class="flex flex-col justify-between rounded-3xl border border-slate-200 bg-mist/45 p-7 transition-colors hover:border-slate-300">
+            <div>
+              <span class="rounded-lg bg-surface px-2.5 py-1 text-xs font-medium text-slatemuted border border-slate-200">全案定制</span>
+              <h3 class="mt-4 text-lg font-semibold text-slateink">品牌 + 工业摄影全案</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slatemuted">
+                囊括数字设计系统与商业级硬件/空间棚拍，直接服务于产品众筹与上市发布。
+              </p>
+              <div class="mt-6 border-b border-slate-200/80 pb-6">
+                <span class="text-3xl font-semibold text-slateink">¥ 32,000</span>
+                <span class="text-xs text-slatemuted"> / 期</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slatemuted">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>包含「数字品牌与设计系统」全部权益</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>2 日精密产品棚拍与灯光布景</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>30 张 4K 级精修图 + 电商详情视觉</li>
+              </ul>
+            </div>
+            <button type="button" data-service="品牌 + 工业摄影全案"
+                    class="select-service-btn mt-8 w-full rounded-xl border border-slate-300 bg-surface py-3 text-sm font-medium text-slateink transition-colors hover:border-slateink">
+              选择此方案
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 精选案例区 -->
+    <section id="portfolio" class="py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">Portfolio</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slateink sm:text-3xl">精选项目与影像</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-filter="all"
+                    class="filter-btn rounded-xl bg-accent px-4 py-1.5 text-xs font-medium text-white">全部</button>
+            <button type="button" data-filter="brand"
+                    class="filter-btn rounded-xl border border-slate-200 bg-surface px-4 py-1.5 text-xs font-medium text-slatemuted hover:text-slateink">品牌视觉</button>
+            <button type="button" data-filter="photo"
+                    class="filter-btn rounded-xl border border-slate-200 bg-surface px-4 py-1.5 text-xs font-medium text-slatemuted hover:text-slateink">定制拍摄</button>
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. 预约咨询区 -->
+    <section id="booking" class="border-t border-slate-200/80 bg-surface py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent">Booking</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slateink sm:text-3xl">预约档期与咨询</h2>
+            <p class="mt-4 text-sm leading-relaxed text-slatemuted sm:text-base">
+              填写右侧表单后，我们将在 24 小时内安排 20 分钟线上初聊，评估项目周期与具体报价。
+            </p>
+            <div class="mt-8 rounded-2xl border border-slate-200 bg-mist/60 p-5 text-xs leading-6 text-slatemuted">
+              <p class="font-semibold text-slateink">工作室工作台</p>
+              <p class="mt-1">杭州市西湖区天目里创意园区 · 支持远程全流程协作</p>
+              <p>工作时间：周一至周五 09:30 – 18:30</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="booking-card" class="rounded-3xl border border-slate-200 bg-mist/40 p-6 sm:p-9">
+              <form id="booking-form" class="space-y-5" novalidate>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="client-name" class="block text-xs font-medium text-slateink">您的姓名 *</label>
+                    <input id="client-name" type="text" required placeholder="例如：周先生"
+                           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-slateink focus:border-accent focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="client-contact" class="block text-xs font-medium text-slateink">联系方式（微信/手机） *</label>
+                    <input id="client-contact" type="text" required placeholder="微信号或手机号"
+                           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-slateink focus:border-accent focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="booking-date" class="block text-xs font-medium text-slateink">期望沟通日期 *</label>
+                    <input id="booking-date" type="date" required
+                           class="mt-1.5 w-full rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-slateink focus:border-accent focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="service-type" class="block text-xs font-medium text-slateink">意向服务类型 *</label>
+                    <select id="service-type" required
+                            class="mt-1.5 w-full rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-slateink focus:border-accent focus:outline-none">
+                      <option value="">请选择服务方案</option>
+                      <option value="产品视觉诊断 / 轻拍摄">产品视觉诊断 / 轻拍摄（¥ 4,800）</option>
+                      <option value="数字品牌与设计系统">数字品牌与设计系统（¥ 15,800）</option>
+                      <option value="品牌 + 工业摄影全案">品牌 + 工业摄影全案（¥ 32,000）</option>
+                      <option value="其他定制合作">其他定制合作</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-notes" class="block text-xs font-medium text-slateink">需求备注（选填）</label>
+                  <textarea id="client-notes" rows="3" placeholder="请简述您的产品形态、上线时间或参考案例..."
+                            class="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-slateink focus:border-accent focus:outline-none"></textarea>
+                </div>
+
+                <p id="form-error" class="hidden text-xs font-medium text-red-600"></p>
+
+                <button type="submit"
+                        class="w-full rounded-xl bg-accent py-3.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+                  提交预约申请
+                </button>
+              </form>
+
+              <div id="booking-success" class="hidden py-6 text-center">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-tint text-accent">✓</div>
+                <h3 class="mt-4 text-xl font-semibold text-slateink">预约申请已提交</h3>
+                <p class="mt-2 text-sm text-slatemuted">我们会在 24 小时内联系您确认线上沟通时间。</p>
+                <div id="booking-summary" class="mx-auto mt-6 max-w-md rounded-2xl border border-slate-200 bg-surface p-4 text-left text-xs leading-6 text-slatemuted"></div>
+                <button id="reset-btn" type="button"
+                        class="mt-6 rounded-xl border border-slate-300 bg-surface px-5 py-2 text-xs font-medium text-slateink hover:bg-ice">
+                  修改或重新预约
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 页脚 -->
+  <footer class="border-t border-slate-200/80 bg-mist py-9">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs text-slatemuted sm:flex-row sm:items-center sm:px-8">
+      <span class="font-medium text-slateink">© 2026 Mono &amp; Light Studio. 保留所有权利。</span>
+      <span>联系邮箱：hello@monolight.design · 微信：MonoLight_HZ</span>
+    </div>
+  </footer>
+
+  <!-- 案例详情弹窗 -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateink/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="animate-modal relative w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-2xl">
+      <button id="modal-close" type="button" aria-label="关闭弹窗"
+              class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-surface/90 text-slateink hover:bg-ice">
+        ✕
+      </button>
+      <div id="modal-cover" class="aspect-[16/9] w-full bg-ice"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-2 text-xs text-slatemuted">
+          <span id="modal-cat" class="rounded-lg bg-accent-tint px-2.5 py-0.5 font-medium text-accent"></span>
+          <span>·</span>
+          <span id="modal-year"></span>
+        </div>
+        <h3 id="modal-title" class="mt-3 text-xl font-semibold text-slateink sm:text-2xl"></h3>
+        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-slatemuted"></p>
+        <div class="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span class="text-xs text-slatemuted">交付成果：<strong id="modal-deliv" class="text-slateink"></strong></span>
+          <button id="modal-book-btn" type="button"
+                  class="rounded-xl bg-accent px-5 py-2 text-xs font-medium text-white hover:bg-accent-hover">
+            预约同类项目
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const projects = [
+        {
+          id: 1,
+          title: 'AURA 桌面声学音箱 · 官网与产品图集',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2026',
+          summary: '冷调漫射光下的阳极氧化铝材质特写，突出精密工业质感。',
+          detail: '通过柔光箱与冷色温背景板配合，精准勾勒音箱金属倒角的反光线条，服务于产品众筹页面与官网主视觉。',
+          deliverables: '24 张产品精修 / 细节微距图',
+          service: '品牌 + 工业摄影全案',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#E9EEF2"/><rect x="195" y="75" width="210" height="230" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="300" cy="190" r="64" fill="#3E5C76"/><circle cx="300" cy="190" r="24" fill="#0F172A"/></svg>`
+        },
+        {
+          id: 2,
+          title: 'LINEAR CLOUD · 设计系统重塑',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2026',
+          summary: '为开发者工具打造的冷灰蓝视觉语言与 Figma 组件库。',
+          detail: '重构品牌图标体系、等宽数字排版及暗/浅双模式规范，显著提升产品在官网与文档站的一致性。',
+          deliverables: '品牌规范 / Figma Design System',
+          service: '数字品牌与设计系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#F4F6F8"/><rect x="105" y="70" width="390" height="240" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="135" y="105" width="120" height="16" rx="8" fill="#3E5C76"/><rect x="135" y="140" width="240" height="10" rx="5" fill="#CBD5E1"/><rect x="135" y="180" width="100" height="90" rx="12" fill="#E9EEF2"/><rect x="250" y="180" width="100" height="90" rx="12" fill="#E9EEF2"/><rect x="365" y="180" width="100" height="90" rx="12" fill="#3E5C76" fill-opacity="0.18"/></svg>`
+        },
+        {
+          id: 3,
+          title: 'KINETIC 极简腕表 · 静物光影',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          summary: '冰面折射与石膏几何体块结合的腕表商业静物拍摄。',
+          detail: '以冷色调亚克力与磨砂石膏搭建微型场景，突出表盘指针的极简刻度与蓝宝石玻璃的通透感。',
+          deliverables: '18 张商业静物大片',
+          service: '产品视觉诊断 / 轻拍摄',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#DCE4EC"/><rect x="275" y="45" width="50" height="290" rx="10" fill="#3E5C76"/><circle cx="300" cy="190" r="68" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/><line x1="300" y1="190" x2="300" y2="148" stroke="#0F172A" stroke-width="2.5"/><line x1="300" y1="190" x2="332" y2="190" stroke="#3E5C76" stroke-width="2"/></svg>`
+        },
+        {
+          id: 4,
+          title: 'NORDIC LAB · 护肤实验室包装',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          summary: '药理学冷淡风与磨砂玻璃瓶身结合的极简包装系统。',
+          detail: '统一全线 6 款精华的网格标签与外盒结构，采用低饱和度石板蓝印字，传达理性温和的护肤理念。',
+          deliverables: '包装设计 / 3D 渲染规范',
+          service: '数字品牌与设计系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#E9EEF2"/><rect x="235" y="105" width="130" height="205" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/><rect x="278" y="65" width="44" height="40" rx="6" fill="#3E5C76"/><rect x="255" y="150" width="90" height="90" rx="8" fill="#F4F6F8"/></svg>`
+        },
+        {
+          id: 5,
+          title: 'ARCHITECTURAL DESK · 桌面生态',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          summary: '为独立硬件配件品牌拍摄的办公桌面全景与场景组图。',
+          detail: '在自然阴天光线下完成全套桌面收纳、机械键盘与支架的搭配拍摄，呈现冷静克制的桌面工作流美学。',
+          deliverables: '28 张场景应用图',
+          service: '品牌 + 工业摄影全案',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#F4F6F8"/><rect x="115" y="100" width="370" height="190" rx="16" fill="#0F172A"/><rect x="135" y="120" width="330" height="150" rx="8" fill="#E9EEF2"/><circle cx="300" cy="195" r="36" fill="#3E5C76" fill-opacity="0.35"/></svg>`
+        },
+        {
+          id: 6,
+          title: 'SOLARIS 能源科技 · 品牌升级',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          summary: '去掉繁杂科技感渐变，回归清晰直观的图标与数据视觉。',
+          detail: '为其储能硬件 App 与品牌官网确立统一的几何视觉语言，使复杂的能源数据图表在浅色界面下依然清晰可读。',
+          deliverables: '品牌视觉 / App 界面规范',
+          service: '数字品牌与设计系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#E9EEF2"/><circle cx="300" cy="190" r="105" fill="#FFFFFF"/><circle cx="300" cy="190" r="65" fill="#3E5C76"/><circle cx="300" cy="190" r="24" fill="#FFFFFF"/></svg>`
+        }
+      ];
+
+      const grid = document.getElementById('portfolio-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalBookBtn = document.getElementById('modal-book-btn');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSuccess = document.getElementById('booking-success');
+      const bookingSummary = document.getElementById('booking-summary');
+      const bookingCard = document.getElementById('booking-card');
+      const serviceSelect = document.getElementById('service-type');
+      const dateInput = document.getElementById('booking-date');
+      const formError = document.getElementById('form-error');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      let currentProject = null;
+
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      mobileBtn.addEventListener('click', () => {
+        const closed = mobileMenu.classList.toggle('hidden');
+        document.getElementById('icon-open').classList.toggle('hidden', !closed);
+        document.getElementById('icon-close').classList.toggle('hidden', closed);
+      });
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('icon-open').classList.remove('hidden');
+        document.getElementById('icon-close').classList.add('hidden');
+      }));
+
+      function render(filter) {
+        const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        grid.innerHTML = list.map(p => `
+          <article data-id="${p.id}" tabindex="0" role="button"
+                   class="group cursor-pointer overflow-hidden rounded-3xl border border-slate-200/90 bg-surface transition-all hover:border-slate-300 hover:shadow-sm">
+            <div class="aspect-[16/10] overflow-hidden bg-ice">
+              <div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">${p.svg}</div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-slatemuted">
+                <span class="font-medium text-accent">${p.categoryLabel}</span>
+                <span>${p.year}</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-slateink group-hover:text-accent">${p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slatemuted">${p.summary}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-accent', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('text-slatemuted', !active);
+          });
+          render(btn.dataset.filter);
+        });
+      });
+
+      render('all');
+
+      function openModal(id) {
+        const p = projects.find(x => x.id === Number(id));
+        if (!p) return;
+        currentProject = p;
+        document.getElementById('modal-cover').innerHTML = p.svg;
+        document.getElementById('modal-cat').textContent = p.categoryLabel;
+        document.getElementById('modal-year').textContent = p.year;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.detail;
+        document.getElementById('modal-deliv').textContent = p.deliverables;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      grid.addEventListener('click', e => {
+        const card = e.target.closest('[data-id]');
+        if (card) openModal(card.dataset.id);
+      });
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      function jumpToBooking(serviceName) {
+        bookingSuccess.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+        serviceSelect.value = serviceName;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        bookingCard.classList.remove('ring-focus');
+        void bookingCard.offsetWidth;
+        bookingCard.classList.add('ring-focus');
+      }
+
+      document.querySelectorAll('.select-service-btn').forEach(btn => {
+        btn.addEventListener('click', () => jumpToBooking(btn.dataset.service));
+      });
+      modalBookBtn.addEventListener('click', () => {
+        const svc = currentProject ? currentProject.service : '';
+        closeModal();
+        if (svc) jumpToBooking(svc);
+      });
+
+      bookingForm.addEventListener('submit', e => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+        const name = document.getElementById('client-name').value.trim();
+        const contact = document.getElementById('client-contact').value.trim();
+        const date = dateInput.value;
+        const service = serviceSelect.value;
+        const notes = document.getElementById('client-notes').value.trim();
+        if (!name || !contact || !date || !service) {
+          formError.textContent = '请完整填写所有必填项。';
+          formError.classList.remove('hidden');
+          return;
+        }
+        const esc = s => s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        bookingSummary.innerHTML = `预约人：${esc(name)}<br>联系方式：${esc(contact)}<br>期望日期：${esc(date)}<br>意向服务：${esc(service)}${notes ? `<br>备注：${esc(notes)}` : ''}`;
+        bookingForm.classList.add('hidden');
+        bookingSuccess.classList.remove('hidden');
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        bookingSuccess.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

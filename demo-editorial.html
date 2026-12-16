@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDIO KRONO — 杂志编辑风 · 品牌策略与空间影像</title>
+  <meta name="description" content="瑞士网格与编辑部排版美学，专注于品牌视觉识别、出版物设计与建筑空间影像。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFFFF',
+            offwhite: '#F7F7F5',
+            ink: '#0D0D0D',
+            ash: '#5A5A5A',
+            accent: {
+              DEFAULT: '#9E4738', // 低饱和度赤陶砖红
+              hover: '#82392C',
+              soft: '#F7ECEA',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'Georgia', '"Times New Roman"', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0D0D0D;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-modal {
+      animation: modalIn 0.2s ease-out forwards;
+    }
+    @keyframes flashBorder {
+      0% { outline: 2px solid #9E4738; outline-offset: 2px; }
+      100% { outline: 2px solid transparent; outline-offset: 6px; }
+    }
+    .flash-highlight {
+      animation: flashBorder 1s ease-out;
+    }
+  </style>
+</head>
+<body class="selection:bg-accent/15 selection:text-ink">
+
+  <!-- 1. 顶部导航栏（锐利线条 + 刊物编号感） -->
+  <header class="sticky top-0 z-40 border-b border-ink/15 bg-paper/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <a href="#" class="flex items-center gap-3 text-ink">
+        <span class="font-mono text-xs font-semibold tracking-widest uppercase border border-ink px-2 py-0.5">SK—26</span>
+        <span class="text-sm font-bold tracking-[0.18em] uppercase">Studio Krono</span>
+      </a>
+
+      <nav class="hidden items-center gap-9 text-xs font-medium tracking-wider uppercase text-ash md:flex">
+        <a href="#services" class="transition-colors hover:text-ink">01 服务项目</a>
+        <a href="#portfolio" class="transition-colors hover:text-ink">02 精选作品</a>
+        <a href="#booking" class="transition-colors hover:text-ink">03 预约咨询</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking"
+           class="hidden border border-ink bg-ink px-5 py-2 text-xs font-medium tracking-wider uppercase text-white transition-colors hover:bg-accent hover:border-accent sm:inline-flex">
+          立即预约
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="切换菜单" aria-expanded="false"
+                class="inline-flex h-9 w-9 items-center justify-center border border-ink/20 text-ink md:hidden">
+          <svg id="icon-open" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-ink/15 bg-paper px-5 py-4 md:hidden">
+      <nav class="flex flex-col gap-3 text-xs font-medium tracking-wider uppercase text-ash">
+        <a href="#services" class="mobile-link py-1.5 hover:text-ink">01 服务项目</a>
+        <a href="#portfolio" class="mobile-link py-1.5 hover:text-ink">02 精选作品</a>
+        <a href="#booking" class="mobile-link py-1.5 hover:text-ink">03 预约咨询</a>
+        <a href="#booking" class="mobile-link mt-1 bg-ink py-2.5 text-center text-white">立即预约</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 首屏 Hero 区（强排版对比 + 刊物索引栏） -->
+    <section class="border-b border-ink/15">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3 font-mono text-[11px] tracking-widest uppercase text-accent">
+              <span class="inline-block h-2 w-2 bg-accent"></span>
+              <span>Issue 04 · 2026 合作预约开放</span>
+            </div>
+
+            <h1 class="mt-6 font-serif text-4xl font-medium leading-[1.16] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
+              秩序、留白与叙事，
+              <br />
+              定义当代品牌出版美学。
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-ash">
+              Studio Krono 致力于将瑞士平面设计的理性网格融入品牌视觉与空间摄影之中。我们为设计驱动型品牌、美术馆及独立主理人提供经得起时间检验的视觉方案。
+            </p>
+
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#booking"
+                 class="inline-flex items-center justify-center bg-accent px-7 py-3.5 text-xs font-semibold tracking-widest uppercase text-white transition-colors hover:bg-accent-hover">
+                预约档期咨询
+              </a>
+              <a href="#portfolio"
+                 class="inline-flex items-center justify-center gap-2 border border-ink px-7 py-3.5 text-xs font-semibold tracking-widest uppercase text-ink transition-colors hover:bg-ink hover:text-white">
+                <span>浏览精选作品</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <div class="mt-12 grid grid-cols-3 border-t border-ink/15 pt-6">
+              <div>
+                <p class="font-mono text-xl font-semibold text-ink">48H</p>
+                <p class="mt-1 text-xs text-ash">初案方向响应</p>
+              </div>
+              <div>
+                <p class="font-mono text-xl font-semibold text-ink">12+</p>
+                <p class="mt-1 text-xs text-ash">国际设计刊物收录</p>
+              </div>
+              <div>
+                <p class="font-mono text-xl font-semibold text-ink">SH / BJ</p>
+                <p class="mt-1 text-xs text-ash">双城实地拍摄支持</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：黑红白几何刊物封面展示 -->
+          <div class="lg:col-span-5">
+            <div class="border border-ink bg-offwhite p-4">
+              <div class="aspect-[4/4.6] overflow-hidden border border-ink/15 bg-paper">
+                <svg class="h-full w-full" viewBox="0 0 500 575" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="编辑部网格视觉封面">
+                  <rect width="500" height="575" fill="#F7F7F5" />
+                  <!-- 网格线 -->
+                  <line x1="166" y1="0" x2="166" y2="575" stroke="#0D0D0D" stroke-opacity="0.08" />
+                  <line x1="333" y1="0" x2="333" y2="575" stroke="#0D0D0D" stroke-opacity="0.08" />
+                  <line x1="0" y1="190" x2="500" y2="190" stroke="#0D0D0D" stroke-opacity="0.08" />
+                  <line x1="0" y1="380" x2="500" y2="380" stroke="#0D0D0D" stroke-opacity="0.08" />
+                  <!-- 视觉主体 -->
+                  <rect x="65" y="75" width="220" height="310" fill="#0D0D0D" />
+                  <circle cx="325" cy="240" r="105" fill="#9E4738" />
+                  <rect x="140" y="210" width="200" height="245" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="1.5" />
+                  <line x1="170" y1="255" x2="310" y2="255" stroke="#0D0D0D" stroke-width="3" />
+                  <line x1="170" y1="278" x2="265" y2="278" stroke="#0D0D0D" stroke-opacity="0.4" stroke-width="2" />
+                  <rect x="170" y="315" width="140" height="105" fill="#0D0D0D" fill-opacity="0.06" />
+                  <circle cx="240" cy="367" r="24" stroke="#0D0D0D" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ash">
+                <span>ARCHIVE / MONOGRAPH</span>
+                <span class="text-ink font-semibold">FIG. 01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 服务套餐区 -->
+    <section id="services" class="border-b border-ink/15 bg-offwhite py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-ink/15 pb-8 md:flex-row md:items-end">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">01 / Services</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-ink">服务方案与收费标准</h2>
+          </div>
+          <p class="max-w-md text-sm text-ash">
+            明码标价，无隐形增项。点击任意方案按钮即可自动填充至下方预约表单。
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-px bg-ink/15 border border-ink/15 lg:grid-cols-3">
+          <!-- 套餐 1 -->
+          <article class="flex flex-col justify-between bg-paper p-8">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-ash">
+                <span>PACKAGE A</span>
+                <span>5 WORKDAYS</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">视觉策略诊断 &amp; 肖像</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">
+                适合创始人、建筑师及独立作者，建立专业且具有杂志质感的个人形象。
+              </p>
+              <div class="mt-6 border-y border-ink/10 py-4 font-mono text-3xl font-semibold text-ink">
+                ¥ 4,200
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ash">
+                <li>— 60 分钟视觉定位与调性梳理</li>
+                <li>— 半日棚拍或自然光环境人像</li>
+                <li>— 15 张刊物级黑白/低饱和精修</li>
+                <li>— 个人简介页排版建议 PDF</li>
+              </ul>
+            </div>
+            <button type="button" data-service="视觉策略诊断 & 肖像"
+                    class="select-service-btn mt-8 w-full border border-ink py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-white">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 2（推荐） -->
+          <article class="flex flex-col justify-between bg-paper p-8 ring-2 ring-inset ring-accent">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-accent font-semibold">PACKAGE B</span>
+                <span class="bg-accent px-2 py-0.5 text-[10px] font-semibold uppercase text-white">Recommended</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">品牌识别与出版物系统</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">
+                面向新锐品牌与文化空间，打造极具秩序感与辨识度的全套视觉系统。
+              </p>
+              <div class="mt-6 border-y border-ink/10 py-4 font-mono text-3xl font-semibold text-ink">
+                ¥ 14,500
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ash">
+                <li>— 品牌标识、中英文字体及网格系统</li>
+                <li>— 色彩规范与纸张/印刷工艺选型</li>
+                <li>— 4 项物料延展（画册/包装/名片/导视）</li>
+                <li>— 完整品牌规范手册与矢量源文件</li>
+              </ul>
+            </div>
+            <button type="button" data-service="品牌识别与出版物系统"
+                    class="select-service-btn mt-8 w-full bg-accent py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-accent-hover">
+              选择此方案
+            </button>
+          </article>
+
+          <!-- 套餐 3 -->
+          <article class="flex flex-col justify-between bg-paper p-8">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-ash">
+                <span>PACKAGE C</span>
+                <span>FULL SCOPE</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">全案视觉 + 建筑空间影像</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">
+                整合品牌设计、实体空间摄影与数字官网首屏，一站式交付上市级资产。
+              </p>
+              <div class="mt-6 border-y border-ink/10 py-4 font-mono text-3xl font-semibold text-ink">
+                ¥ 28,000
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ash">
+                <li>— 包含 Package B 全部视觉识别内容</li>
+                <li>— 2 日实地建筑空间与器物商业拍摄</li>
+                <li>— 40 张大画幅质感精修影像</li>
+                <li>— 品牌官网视觉规范与季度顾问</li>
+              </ul>
+            </div>
+            <button type="button" data-service="全案视觉 + 建筑空间影像"
+                    class="select-service-btn mt-8 w-full border border-ink py-3 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-ink hover:text-white">
+              选择此方案
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 精选案例区 -->
+    <section id="portfolio" class="border-b border-ink/15 py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">02 / Selected Works</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-ink">精选作品索引</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-filter="all"
+                    class="filter-btn bg-ink px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-white">
+              全部 (06)
+            </button>
+            <button type="button" data-filter="brand"
+                    class="filter-btn border border-ink/20 bg-paper px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-ash hover:border-ink hover:text-ink">
+              品牌视觉
+            </button>
+            <button type="button" data-filter="photo"
+                    class="filter-btn border border-ink/20 bg-paper px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-ash hover:border-ink hover:text-ink">
+              定制拍摄
+            </button>
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. 预约咨询区 -->
+    <section id="booking" class="bg-offwhite py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent">03 / Inquiry</p>
+            <h2 class="mt-2 font-serif text-3xl font-medium text-ink">预约项目沟通</h2>
+            <p class="mt-4 text-sm leading-relaxed text-ash">
+              请简述您的项目需求与期望时间。我们在收到申请后的 24 小时内，将由项目总监直接与您取得联系。
+            </p>
+            <div class="mt-8 space-y-3 border-t border-ink/15 pt-6 font-mono text-xs text-ash">
+              <p>OFFICE: 上海市黄浦区外滩源艺术空间 3F</p>
+              <p>HOURS: MON – SAT, 10:00 – 19:00</p>
+              <p>EMAIL: press@studiokrono.cn</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="booking-card" class="border border-ink/20 bg-paper p-6 sm:p-9">
+              <form id="booking-form" class="space-y-5" novalidate>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="client-name" class="block font-mono text-[11px] uppercase tracking-wider text-ink">姓名 *</label>
+                    <input id="client-name" type="text" required placeholder="您的称呼"
+                           class="mt-1.5 w-full border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="client-contact" class="block font-mono text-[11px] uppercase tracking-wider text-ink">微信 / 电话 *</label>
+                    <input id="client-contact" type="text" required placeholder="便于联系的微信号或手机"
+                           class="mt-1.5 w-full border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="booking-date" class="block font-mono text-[11px] uppercase tracking-wider text-ink">期望日期 *</label>
+                    <input id="booking-date" type="date" required
+                           class="mt-1.5 w-full border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="service-type" class="block font-mono text-[11px] uppercase tracking-wider text-ink">服务类型 *</label>
+                    <select id="service-type" required
+                            class="mt-1.5 w-full border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+                      <option value="">请选择服务方案</option>
+                      <option value="视觉策略诊断 & 肖像">视觉策略诊断 &amp; 肖像（¥ 4,200）</option>
+                      <option value="品牌识别与出版物系统">品牌识别与出版物系统（¥ 14,500）</option>
+                      <option value="全案视觉 + 建筑空间影像">全案视觉 + 建筑空间影像（¥ 28,000）</option>
+                      <option value="定制合作咨询">定制合作咨询</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="client-notes" class="block font-mono text-[11px] uppercase tracking-wider text-ink">备注说明</label>
+                  <textarea id="client-notes" rows="3" placeholder="简述品牌背景、项目周期或参考风格..."
+                            class="mt-1.5 w-full resize-none border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"></textarea>
+                </div>
+
+                <p id="form-error" class="hidden text-xs font-medium text-accent"></p>
+
+                <button type="submit"
+                        class="w-full bg-ink py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-accent">
+                  提交预约申请
+                </button>
+              </form>
+
+              <div id="booking-success" class="hidden py-8 text-center">
+                <span class="inline-block border border-accent bg-accent-soft px-3 py-1 font-mono text-xs uppercase text-accent">Confirmed</span>
+                <h3 class="mt-4 font-serif text-2xl font-medium text-ink">已收到您的预约</h3>
+                <p class="mt-2 text-sm text-ash">我们将尽快核对档期并与您联系。</p>
+                <div id="booking-summary" class="mx-auto mt-6 max-w-md border border-ink/15 bg-offwhite p-4 text-left font-mono text-xs leading-6 text-ash"></div>
+                <button id="reset-btn" type="button"
+                        class="mt-6 border border-ink px-6 py-2 text-xs font-semibold uppercase tracking-wider text-ink hover:bg-ink hover:text-white">
+                  返回修改
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 页脚 -->
+  <footer class="border-t border-ink/15 bg-paper py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 font-mono text-xs text-ash sm:flex-row sm:items-center sm:px-8">
+      <span>© 2026 STUDIO KRONO. ALL RIGHTS RESERVED.</span>
+      <span>SHANGHAI · BEIJING · REMOTE</span>
+    </div>
+  </footer>
+
+  <!-- 案例详情弹窗 -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-[1px]" role="dialog" aria-modal="true">
+    <div class="animate-modal relative w-full max-w-2xl border border-ink bg-paper shadow-2xl">
+      <button id="modal-close" type="button" aria-label="关闭弹窗"
+              class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center border border-ink/20 bg-paper text-ink hover:bg-ink hover:text-white">
+        ✕
+      </button>
+      <div id="modal-cover" class="aspect-[16/9] w-full border-b border-ink/15 bg-offwhite"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-3 font-mono text-xs uppercase text-accent">
+          <span id="modal-cat"></span>
+          <span class="text-ash">/</span>
+          <span id="modal-year" class="text-ash"></span>
+        </div>
+        <h3 id="modal-title" class="mt-2 font-serif text-2xl font-medium text-ink"></h3>
+        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-ash"></p>
+        <div class="mt-6 flex flex-col gap-3 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <span class="font-mono text-xs text-ash">DELIVERABLES: <strong id="modal-deliv" class="text-ink"></strong></span>
+          <button id="modal-book-btn" type="button"
+                  class="bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-accent-hover">
+            预约同类项目
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const projects = [
+        {
+          id: 1,
+          title: 'BAUHAUS ARCHIVE 展览画册',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2026',
+          summary: '为当代建筑文献展设计的双语导览手册与展览导视系统。',
+          detail: '采用严格的 12 栏瑞士网格排版，结合双色专色印刷与裸背线装工艺，确保大量历史图纸与中英文注释具有极佳的阅读节奏。',
+          deliverables: '展陈导视 / 240页画册设计',
+          service: '品牌识别与出版物系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#F2F2F0"/><rect x="130" y="60" width="160" height="260" fill="#0D0D0D"/><rect x="310" y="60" width="160" height="260" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="1.5"/><circle cx="390" cy="150" r="38" fill="#9E4738"/><line x1="340" y1="225" x2="440" y2="225" stroke="#0D0D0D" stroke-width="2"/><line x1="340" y1="245" x2="410" y2="245" stroke="#5A5A5A" stroke-width="1.5"/></svg>`
+        },
+        {
+          id: 2,
+          title: '西岸混凝土美术馆 · 空间纪实',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2026',
+          summary: '以正午与黄昏的自然光切割，记录清水混凝土与天窗的几何秩序。',
+          detail: '使用移轴镜头完成建筑立面与室内中庭的畸变控制拍摄，突出空间尺度感与光影在墙面移动的静谧张力。',
+          deliverables: '30 张移轴建筑大片',
+          service: '全案视觉 + 建筑空间影像',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#E5E5E2"/><polygon points="0,380 280,80 600,80 600,380" fill="#D0D0CC"/><rect x="210" y="130" width="180" height="250" fill="#0D0D0D"/><polygon points="210,130 390,130 310,380 210,380" fill="#FFFFFF" fill-opacity="0.14"/></svg>`
+        },
+        {
+          id: 3,
+          title: 'MONOGRAM 独立男装品牌识别',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          summary: '克制的单色织唛、吊牌系统与季刊型录（Lookbook）设计。',
+          detail: '围绕“建筑感剪裁”提炼出极简几何字标，所有吊牌采用再生灰卡压凹工艺，强化服饰本身的材质叙事。',
+          deliverables: 'Logo / 辅料系统 / Lookbook',
+          service: '品牌识别与出版物系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#0D0D0D"/><rect x="190" y="75" width="220" height="230" fill="#FFFFFF"/><rect x="225" y="110" width="150" height="4" fill="#0D0D0D"/><rect x="225" y="130" width="90" height="4" fill="#9E4738"/><rect x="225" y="190" width="150" height="80" fill="#F2F2F0"/></svg>`
+        },
+        {
+          id: 4,
+          title: '独立建筑师群像 · 黑白肖像集',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          summary: '高反差银盐质感黑白人像，记录创作者在工作台前的思考瞬间。',
+          detail: '单灯侧逆光布光，保留面部真实肌理与眼神细节，为 6 位独立建筑师打造用于国际媒体专访的统一视觉肖像。',
+          deliverables: '18 张黑白精修人像',
+          service: '视觉策略诊断 & 肖像',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#1A1A1A"/><circle cx="300" cy="145" r="50" fill="#FFFFFF"/><path d="M190 380C190 295 235 235 300 235C365 235 410 295 410 380H190Z" fill="#333333"/><line x1="70" y1="50" x2="530" y2="50" stroke="#9E4738" stroke-width="2"/></svg>`
+        },
+        {
+          id: 5,
+          title: 'NOIR ROAST 精品咖啡包装',
+          category: 'brand',
+          categoryLabel: '品牌视觉',
+          year: '2025',
+          summary: '以产区海拔与烘焙曲线数据为核心的理性标签排版。',
+          detail: '摒弃繁复插画，将咖啡豆的酸度、甜感与处理法转化为清晰易读的表格图形，印于哑光黑铝箔袋之上。',
+          deliverables: '全系列包装 / 风味卡体系',
+          service: '品牌识别与出版物系统',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#F7F7F5"/><rect x="205" y="55" width="190" height="270" fill="#0D0D0D"/><rect x="225" y="95" width="150" height="120" fill="#FFFFFF"/><rect x="240" y="115" width="45" height="16" fill="#9E4738"/><line x1="240" y1="155" x2="355" y2="155" stroke="#0D0D0D" stroke-width="1.5"/><line x1="240" y1="175" x2="330" y2="175" stroke="#0D0D0D" stroke-width="1.5"/></svg>`
+        },
+        {
+          id: 6,
+          title: '木作家具展厅 · 静物与陈列',
+          category: 'photo',
+          categoryLabel: '定制拍摄',
+          year: '2025',
+          summary: '捕捉实木纹理与黄铜五金在柔和漫射光下的温润光泽。',
+          detail: '围绕秋冬季家具新品目录开展 3 日拍摄，兼顾整体空间尺度与局部榫卯细节特写。',
+          deliverables: '36 张产品目录摄影',
+          service: '全案视觉 + 建筑空间影像',
+          svg: `<svg class="h-full w-full" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="380" fill="#EAEAE6"/><rect x="140" y="190" width="320" height="18" fill="#0D0D0D"/><rect x="175" y="208" width="16" height="110" fill="#0D0D0D"/><rect x="409" y="208" width="16" height="110" fill="#0D0D0D"/><circle cx="300" cy="135" r="42" fill="#9E4738"/></svg>`
+        }
+      ];
+
+      const grid = document.getElementById('portfolio-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalBookBtn = document.getElementById('modal-book-btn');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSuccess = document.getElementById('booking-success');
+      const bookingSummary = document.getElementById('booking-summary');
+      const bookingCard = document.getElementById('booking-card');
+      const serviceSelect = document.getElementById('service-type');
+      const dateInput = document.getElementById('booking-date');
+      const formError = document.getElementById('form-error');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      let currentProject = null;
+
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      mobileBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('hidden');
+        document.getElementById('icon-open').classList.toggle('hidden', !open);
+        document.getElementById('icon-close').classList.toggle('hidden', open);
+      });
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        document.getElementById('icon-open').classList.remove('hidden');
+        document.getElementById('icon-close').classList.add('hidden');
+      }));
+
+      function render(filter) {
+        const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        grid.innerHTML = list.map((p, idx) => `
+          <article data-id="${p.id}" tabindex="0" role="button"
+                   class="group cursor-pointer border border-ink/15 bg-paper transition-colors hover:border-ink">
+            <div class="aspect-[16/10] overflow-hidden border-b border-ink/10 bg-offwhite">
+              <div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">${p.svg}</div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase text-ash">
+                <span class="text-accent font-semibold">${p.categoryLabel}</span>
+                <span>0${idx + 1} / ${p.year}</span>
+              </div>
+              <h3 class="mt-2.5 text-base font-semibold text-ink group-hover:text-accent">${p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">${p.summary}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-ink/20', !active);
+            b.classList.toggle('bg-paper', !active);
+            b.classList.toggle('text-ash', !active);
+          });
+          render(btn.dataset.filter);
+        });
+      });
+
+      render('all');
+
+      function openModal(id) {
+        const p = projects.find(x => x.id === Number(id));
+        if (!p) return;
+        currentProject = p;
+        document.getElementById('modal-cover').innerHTML = p.svg;
+        document.getElementById('modal-cat').textContent = p.categoryLabel;
+        document.getElementById('modal-year').textContent = p.year;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.detail;
+        document.getElementById('modal-deliv').textContent = p.deliverables;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      grid.addEventListener('click', e => {
+        const card = e.target.closest('[data-id]');
+        if (card) openModal(card.dataset.id);
+      });
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      function jumpToBooking(serviceName) {
+        bookingSuccess.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+        serviceSelect.value = serviceName;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        bookingCard.classList.remove('flash-highlight');
+        void bookingCard.offsetWidth;
+        bookingCard.classList.add('flash-highlight');
+      }
+
+      document.querySelectorAll('.select-service-btn').forEach(btn => {
+        btn.addEventListener('click', () => jumpToBooking(btn.dataset.service));
+      });
+      modalBookBtn.addEventListener('click', () => {
+        const svc = currentProject ? currentProject.service : '';
+        closeModal();
+        if (svc) jumpToBooking(svc);
+      });
+
+      bookingForm.addEventListener('submit', e => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+        const name = document.getElementById('client-name').value.trim();
+        const contact = document.getElementById('client-contact').value.trim();
+        const date = dateInput.value;
+        const service = serviceSelect.value;
+        const notes = document.getElementById('client-notes').value.trim();
+        if (!name || !contact || !date || !service) {
+          formError.textContent = '请填写所有带 * 的必填项。';
+          formError.classList.remove('hidden');
+          return;
+        }
+        const esc = s => s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        bookingSummary.innerHTML = `CLIENT: ${esc(name)}<br>CONTACT: ${esc(contact)}<br>DATE: ${esc(date)}<br>PACKAGE: ${esc(service)}${notes ? `<br>NOTES: ${esc(notes)}` : ''}`;
+        bookingForm.classList.add('hidden');
+        bookingSuccess.classList.remove('hidden');
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        bookingSuccess.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
